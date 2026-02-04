@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfoPortal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 1200px;
+            overflow: hidden;
+        }
+
+        .auth-screen {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .auth-screen h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .auth-form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+        }
+
+        .toggle-auth {
+            margin-top: 20px;
+            color: #667eea;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .main-screen {
+            display: none;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            padding: 8px 20px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f5f5f5;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            font-size: 16px;
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .about-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .about-section p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .image-caption {
+            padding: 10px;
+            background: #f9f9f9;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .calendar {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .calendar-day {
+            padding: 15px;
+            text-align: center;
+            background: white;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .calendar-day.header {
+            background: #667eea;
+            color: white;
+        }
+
+        .comments-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+
+        .comments-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .comment {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .comment-role {
+            font-size: 12px;
+            color: #888;
+            font-style: italic;
+        }
+
+        .comment-text {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .add-comment {
+            margin-top: 20px;
+        }
+
+        .add-comment textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        .admin-panel {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #ffc107;
+        }
+
+        .admin-panel h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .editor-tools {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .editor-btn {
+            padding: 8px 16px;
+            background: #ffc107;
+            color: #333;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .editable-content {
+            border: 2px dashed transparent;
+            padding: 10px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .editable-content:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Auth Screen -->
+        <div class="auth-screen" id="authScreen">
+            <h1>🌐 InfoPortal</h1>
+            
+            <!-- Login Form -->
+            <div class="auth-form" id="loginForm">
+                <h2>Prijava</h2>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="loginEmail" placeholder="vas.email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Lozinka:</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••">
+                </div>
+                <button class="btn" onclick="login()">Prijavi se</button>
+                <p class="toggle-auth" onclick="toggleAuthForm()">Nemate nalog? Registrujte se</p>
+            </div>
+
+            <!-- Register Form -->
+            <div class="auth-form hidden" id="registerForm">
+                <h2>Registracija</h2>
+                <div class="form-group">
+                    <label>Ime:</label>
+                    <input type="text" id="regName" placeholder="Vaše ime">
+                </div>
+                <div class="form-group">
+                    <label>Prezime:</label>
+                    <input type="text" id="regSurname" placeholder="Vaše prezime">
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="regEmail" placeholder="vas.email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Lozinka:</label>
+                    <input type="password" id="regPassword" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label>Uloga:</label>
+                    <select id="regRole">
+                        <option value="korisnik">Korisnik</option>
+                        <option value="autor">Autor/Saradnik</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="register()">Registruj se</button>
+                <p class="toggle-auth" onclick="toggleAuthForm()">Već imate nalog? Prijavite se</p>
+            </div>
+        </div>
+
+        <!-- Main Screen -->
+        <div class="main-screen" id="mainScreen">
+            <div class="header">
+                <h1>InfoPortal</h1>
+                <div class="user-info">
+                    <span id="userName"></span>
+                    <span id="userRole" style="font-size: 12px; opacity: 0.8;"></span>
+                    <button class="logout-btn" onclick="logout()">Odjavi se</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab(0)">O nama</button>
+                <button class="tab" onclick="switchTab(1)">Galerija</button>
+                <button class="tab" onclick="switchTab(2)">Kalendar</button>
+            </div>
+
+            <!-- O nama -->
+            <div class="tab-content active">
+                <div id="adminPanelAbout" class="admin-panel hidden">
+                    <h3>Admin Panel - Uređivanje sadržaja</h3>
+                    <div class="editor-tools">
+                        <button class="editor-btn" onclick="editContent('about')">Uredi tekst</button>
+                    </div>
+                </div>
+
+                <div class="about-section editable-content" id="aboutContent">
+                    <h2>Dobrodošli na InfoPortal</h2>
+                    <p>InfoPortal je moderna platforma koja povezuje korisnike, autore i administratore u jedinstven ekosistem za razmjenu informacija i sadržaja.</p>
+                    <p>Naša misija je pružiti kvalitetan sadržaj i olakšati komunikaciju između svih korisnika platforme.</p>
+                    <p>Sa intuitivnim interfejsom i moćnim funkcionalnostima, InfoPortal je pravo mjesto za sve vaše informacione potrebe.</p>
+                </div>
+
+                <div class="comments-section">
+                    <h3>💬 Komentari</h3>
+                    <div id="commentsAbout"></div>
+                    <div class="add-comment">
+                        <textarea id="commentAboutText" placeholder="Napišite komentar..."></textarea>
+                        <button class="btn" onclick="addComment('about')">Dodaj komentar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerija -->
+            <div class="tab-content">
+                <div id="adminPanelGallery" class="admin-panel hidden">
+                    <h3>Admin Panel - Upravljanje galerijom</h3>
+                    <div class="editor-tools">
+                        <button class="editor-btn" onclick="addImage()">Dodaj novu sliku</button>
+                    </div>
+                </div>
+
+                <div class="gallery" id="gallery"></div>
+
+                <div class="comments-section">
+                    <h3>💬 Komentari</h3>
+                    <div id="commentsGallery"></div>
+                    <div class="add-comment">
+                        <textarea id="commentGalleryText" placeholder="Napišite komentar..."></textarea>
+                        <button class="btn" onclick="addComment('gallery')">Dodaj komentar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kalendar -->
+            <div class="tab-content">
+                <div class="calendar">
+                    <div class="calendar-header">
+                        <h2>📅 Decembar 2025</h2>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                </div>
+
+                <div class="comments-section">
+                    <h3>💬 Komentari</h3>
+                    <div id="commentsCalendar"></div>
+                    <div class="add-comment">
+                        <textarea id="commentCalendarText" placeholder="Napišite komentar..."></textarea>
+                        <button class="btn" onclick="addComment('calendar')">Dodaj komentar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal za dodavanje slike -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('imageModal')">&times;</span>
+            <h3>Dodaj novu sliku</h3>
+            <div class="form-group">
+                <label>URL slike:</label>
+                <input type="text" id="newImageUrl" placeholder="https://example.com/image.jpg">
+            </div>
+            <div class="form-group">
+                <label>Opis slike:</label>
+                <input type="text" id="newImageCaption" placeholder="Opis slike">
+            </div>
+            <button class="btn" onclick="saveNewImage()">Dodaj sliku</button>
+        </div>
+    </div>
+
+    <!-- Modal za uređivanje teksta -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('editModal')">&times;</span>
+            <h3>Uredi sadržaj stranice</h3>
+            <div class="form-group">
+                <label>Naslov:</label>
+                <input type="text" id="editTitle" placeholder="Naslov">
+            </div>
+            <div class="form-group">
+                <label>Sadržaj (odvojite paragrafe sa ||):</label>
+                <textarea id="editContent" style="min-height: 200px;" placeholder="Paragraf 1 || Paragraf 2 || Paragraf 3"></textarea>
+            </div>
+            <button class="btn" onclick="saveEditedContent()">Sačuvaj izmjene</button>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let comments = {
+            about: [],
+            gallery: [],
+            calendar: []
+        };
+
+        let images = [
+            {url: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085', caption: 'Razvoj web aplikacija'},
+            {url: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0', caption: 'Timski rad'},
+            {url: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3', caption: 'Kreativni prostor'},
+            {url: 'https://images.unsplash.com/photo-1531973576160-7125cd663d86', caption: 'Inovacije'},
+            {url: 'https://images.unsplash.com/photo-1557804506-669a67965ba0', caption: 'Saradnja'},
+            {url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c', caption: 'Tim meeting'}
+        ];
+
+        function toggleAuthForm() {
+            document.getElementById('loginForm').classList.toggle('hidden');
+            document.getElementById('registerForm').classList.toggle('hidden');
+        }
+
+        function register() {
+            const name = document.getElementById('regName').value;
+            const surname = document.getElementById('regSurname').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const role = document.getElementById('regRole').value;
+
+            if (!name || !surname || !email || !password) {
+                alert('Molimo popunite sva polja!');
+                return;
+            }
+
+            currentUser = {
+                name: name,
+                surname: surname,
+                email: email,
+                role: role
+            };
+
+            showMainScreen();
+        }
+
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                alert('Molimo unesite email i lozinku!');
+                return;
+            }
+
+            // Demo login
+            currentUser = {
+                name: 'Demo',
+                surname: 'Korisnik',
+                email: email,
+                role: 'korisnik'
+            };
+
+            showMainScreen();
+        }
+
+        function showMainScreen() {
+            document.getElementById('authScreen').style.display = 'none';
+            document.getElementById('mainScreen').style.display = 'block';
+            document.getElementById('userName').textContent = currentUser.name + ' ' + currentUser.surname;
+            
+            let roleText = '';
+            if (currentUser.role === 'admin') roleText = '(Administrator)';
+            else if (currentUser.role === 'autor') roleText = '(Autor/Saradnik)';
+            else roleText = '(Korisnik)';
+            
+            document.getElementById('userRole').textContent = roleText;
+
+            // Show admin panels if admin
+            if (currentUser.role === 'admin') {
+                document.getElementById('adminPanelAbout').classList.remove('hidden');
+                document.getElementById('adminPanelGallery').classList.remove('hidden');
+            }
+
+            initGallery();
+            initCalendar();
+            renderComments();
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('authScreen').style.display = 'block';
+            document.getElementById('mainScreen').style.display = 'none';
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        function switchTab(index) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            tabs[index].classList.add('active');
+            contents[index].classList.add('active');
+        }
+
+        function initGallery() {
+            const gallery = document.getElementById('gallery');
+            gallery.innerHTML = images.map((img, idx) => `
+                <div class="gallery-item">
+                    <img src="${img.url}" alt="${img.caption}">
+                    <div class="image-caption">${img.caption}</div>
+                </div>
+            `).join('');
+        }
+
+        function initCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const days = ['Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub', 'Ned'];
+            
+            let html = days.map(day => `<div class="calendar-day header">${day}</div>`).join('');
+            
+            for (let i = 1; i <= 31; i++) {
+                html += `<div class="calendar-day">${i}</div>`;
+            }
+            
+            grid.innerHTML = html;
+        }
+
+        function addComment(section) {
+            const textarea = document.getElementById(`comment${section.charAt(0).toUpperCase() + section.slice(1)}Text`);
+            const text = textarea.value.trim();
+            
+            if (!text) {
+                alert('Molimo unesite komentar!');
+                return;
+            }
+
+            // Only authors and admins can write, users can only comment
+            if (currentUser.role === 'korisnik') {
+                comments[section].push({
+                    author: currentUser.name + ' ' + currentUser.surname,
+                    role: 'Korisnik',
+                    text: text,
+                    date: new Date().toLocaleString('bs-BA')
+                });
+            } else if (currentUser.role === 'autor') {
+                comments[section].push({
+                    author: currentUser.name + ' ' + currentUser.surname,
+                    role: 'Autor/Saradnik',
+                    text: text,
+                    date: new Date().toLocaleString('bs-BA')
+                });
+            } else if (currentUser.role === 'admin') {
+                comments[section].push({
+                    author: currentUser.name + ' ' + currentUser.surname,
+                    role: 'Administrator',
+                    text: text,
+                    date: new Date().toLocaleString('bs-BA')
+                });
+            }
+
+            textarea.value = '';
+            renderComments();
+        }
+
+        function renderComments() {
+            ['about', 'gallery', 'calendar'].forEach(section => {
+                const container = document.getElementById(`comments${section.charAt(0).toUpperCase() + section.slice(1)}`);
+                container.innerHTML = comments[section].map(comment => `
+                    <div class="comment">
+                        <div class="comment-header">
+                            <span class="comment-author">${comment.author}</span>
+                            <span class="comment-role">${comment.role} - ${comment.date}</span>
+                        </div>
+                        <div class="comment-text">${comment.text}</div>
+                    </div>
+                `).join('');
+            });
+        }
+
+        function editContent(section) {
+            if (currentUser.role !== 'admin') {
+                alert('Samo administratori mogu uređivati sadržaj!');
+                return;
+            }
+            
+            const aboutContent = document.getElementById('aboutContent');
+            const title = aboutContent.querySelector('h2').textContent;
+            const paragraphs = Array.from(aboutContent.querySelectorAll('p')).map(p => p.textContent).join(' || ');
+            
+            document.getElementById('editTitle').value = title;
+            document.getElementById('editContent').value = paragraphs;
+            document.getElementById('editModal').classList.add('show');
+        }
+
+        function saveEditedContent() {
+            const title = document.getElementById('editTitle').value;
+            const content = document.getElementById('editContent').value;
+            
+            if (!title || !content) {
+                alert('Molimo popunite sva polja!');
+                return;
+            }
+            
+            const paragraphs = content.split('||').map(p => p.trim()).filter(p => p);
+            const aboutContent = document.getElementById('aboutContent');
+            
+            aboutContent.innerHTML = `
+                <h2>${title}</h2>
+                ${paragraphs.map(p => `<p>${p}</p>`).join('')}
+            `;
+            
+            closeModal('editModal');
+            alert('Sadržaj uspješno ažuriran!');
+        }
+
+        function addImage() {
+            if (currentUser.role !== 'admin') {
+                alert('Samo administratori mogu dodavati slike!');
+                return;
+            }
+            document.getElementById('imageModal').classList.add('show');
+        }
+
+        function saveNewImage() {
+            const url = document.getElementById('newImageUrl').value;
+            const caption = document.getElementById('newImageCaption').value;
+            
+            if (!url || !caption) {
+                alert('Molimo popunite oba polja!');
+                return;
+            }
+            
+            images.push({url: url, caption: caption});
+            initGallery();
+            
+            document.getElementById('newImageUrl').value = '';
+            document.getElementById('newImageCaption').value = '';
+            closeModal('imageModal');
+            alert('Slika uspješno dodana!');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+    </script>
+</body>
+</html>
